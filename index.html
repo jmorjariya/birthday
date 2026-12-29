@@ -22,7 +22,7 @@ body{margin:0;overscroll-behavior:none}
 .card.day{color:#3a0f2e}
 .card.day::before{opacity:1}
 #fx{pointer-events:none}
-.read #cv{cursor:pointer}
+.read #cv,.caking #cv{cursor:pointer}
 .card [hidden]{display:none!important}
 
 .panel{display:flex;flex-direction:column;align-items:center;gap:clamp(5px,var(--y)*1.3,16px);padding:calc(clamp(14px,var(--y)*3.4,48px) + env(safe-area-inset-top,0px)) calc(clamp(16px,var(--x)*5.5,90px) + env(safe-area-inset-right,0px)) calc(clamp(14px,var(--y)*3,44px) + env(safe-area-inset-bottom,0px)) calc(clamp(16px,var(--x)*5.5,90px) + env(safe-area-inset-left,0px));text-align:center;pointer-events:none}
@@ -30,7 +30,7 @@ body{margin:0;overscroll-behavior:none}
 .card #ttl{font-size:clamp(24px,min(var(--x)*8.3,var(--y)*5.6),80px)}
 .card p{margin:0;color:inherit;font-size:clamp(15px,min(var(--x)*4.4,var(--y)*2.5),28px);line-height:1.4;max-width:46ch;text-wrap:balance}
 .card .note{font-weight:700;min-height:2.8em}
-#puz .note,#q .note{color:#ffd66e}
+#puz .note,#q .note,#cakep .note{color:#ffd66e}
 #rev h1{color:#a80f55}
 .card #say{min-height:4.2em}
 .card.slim #say{min-height:5.6em}
@@ -90,9 +90,11 @@ body{margin:0;overscroll-behavior:none}
 #pf{width:clamp(96px,var(--y)*22,240px);height:clamp(96px,var(--y)*22,240px);margin-top:calc(clamp(96px,var(--y)*22,240px)*-.36);animation:bloom 1.1s cubic-bezier(.2,1.4,.4,1) .15s both}
 .card .box h2{margin:0;color:#a80f55;font:400 clamp(27px,min(var(--x)*8,var(--y)*4.6),60px)/1.08 "Rozha One",Georgia,serif}
 
-.asking #puz,.asking .pad,#q,#rev{opacity:0;visibility:hidden}
+.asking #puz,.asking .pad,#q,#cakep,#rev{opacity:0;visibility:hidden}
 .asking #q{opacity:1;visibility:visible;transition:opacity .6s}
-.day #q{opacity:0;visibility:hidden}
+.caking #q{opacity:0;visibility:hidden}
+.caking #cakep{opacity:1;visibility:visible;transition:opacity .6s}
+.day #q,.day #cakep{opacity:0;visibility:hidden}
 .read #rev{opacity:1;visibility:visible;transition:opacity .6s}
 .card #nope.run{transition:left .35s cubic-bezier(.2,1.4,.4,1),top .35s cubic-bezier(.2,1.4,.4,1);background:#3a0f2e;color:#fff}
 #yep{transition:transform .3s}
@@ -103,7 +105,7 @@ body{margin:0;overscroll-behavior:none}
 .read #say{animation:ink 1.1s ease both}
 .turn #puz>*,.turn .pad{animation:turn .55s cubic-bezier(.2,.9,.3,1) both}
 
-/* Wide screens: text on the left, puzzle or bouquet on the right */
+/* Wide screens: text on the left, puzzle, cake or bouquet on the right */
 .wide .panel{width:46%;align-items:flex-start;justify-content:center;text-align:left;padding-right:clamp(12px,var(--x)*2.4,40px)}
 .wide .gap{display:none}
 .wide .row{justify-content:flex-start}
@@ -151,6 +153,13 @@ body{margin:0;overscroll-behavior:none}
     <div class="row"><button type="button" class="btn go" id="yep">Yes</button><button type="button" class="btn" id="nope">No</button></div>
   </section>
 
+  <section class="panel" id="cakep">
+    <h1 id="ch"></h1>
+    <p class="note" id="cn" aria-live="polite">Your cake is here. Let every candle light up first.</p>
+    <div class="row" id="cr" style="visibility:hidden"><button type="button" class="btn go" id="micb">Blow with my mic</button><button type="button" class="btn" id="puff">Tap to puff</button></div>
+    <div class="gap" id="g3"></div>
+  </section>
+
   <section class="panel" id="rev">
     <h1 id="hb"></h1>
     <p class="note" id="say" aria-live="polite"></p>
@@ -172,13 +181,14 @@ const NAME='Shyama';
 const FROM='Jay';
 const QUESTION=`So, ${NAME}, did you like it?`;
 const WISH=`${NAME}, today the whole world gets to celebrate its best idea: you. I hope this year gives you back every smile you've handed out.`;
+const BLOW=.055; /* how hard she has to blow: lower is easier, higher is harder */
 /* Secrets shown when she taps the flowers at the end */
 const LINES=[
   "I wanted to bring you flowers, but they got shy standing next to you.",
   "You're the only puzzle I never want to finish solving.",
   "Cake is sweet. You're making it insecure.",
   "You're not a year older. You're a year harder to stop looking at.",
-  "Make a wish tonight. If it happens to be me, I'm free all week.",
+  "If that wish happened to be me, I'm free all week.",
   "My phone's favourite notification has your name on it.",
   "Six puzzles down. I'm still looking for the line that gets me a coffee date with you."
 ];
@@ -202,12 +212,14 @@ const PAGES=[
 const SONG=[[72,.75],[72,.25],[74,1],[72,1],[77,1],[76,2],[72,.75],[72,.25],[74,1],[72,1],[79,1],[77,2],[72,.75],[72,.25],[84,1],[81,1],[77,1],[76,1],[74,1],[82,.75],[82,.25],[81,1],[77,1],[79,1],[77,3]];
 const CHORDS=[[53,60,65],[48,58,64],[48,58,64],[53,60,65],[53,60,65],[46,58,65],[53,60,64],[53,60,65]];
 
-const $=id=>document.getElementById(id),card=$('card'),cv=$('cv'),fx=$('fx'),main=cv.getContext('2d'),over=fx.getContext('2d'),pad=$('pad'),note=$('note'),say=$('say'),help=$('help'),again=$('again'),jay=$('jay'),pop=$('pop'),prog=$('prog'),nope=$('nope'),yep=$('yep');
+const $=id=>document.getElementById(id),card=$('card'),cv=$('cv'),fx=$('fx'),main=cv.getContext('2d'),over=fx.getContext('2d'),pad=$('pad'),note=$('note'),say=$('say'),help=$('help'),again=$('again'),jay=$('jay'),pop=$('pop'),prog=$('prog'),nope=$('nope'),yep=$('yep'),cn=$('cn'),cr=$('cr');
 let ctx=main;
 const TAU=Math.PI*2,clamp=v=>Math.max(0,Math.min(1,v)),mix=(a,b,t)=>a+(b-a)*t,out=t=>1-Math.pow(1-t,3),io=t=>t<.5?4*t*t*t:1-Math.pow(2-2*t,3)/2,wait=ms=>new Promise(r=>setTimeout(r,ms)),swap=(el,kid)=>{el.textContent='';el.append(kid)};
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const dvh=!!(window.CSS&&CSS.supports&&CSS.supports('height','100dvh'));
-let W,H,D,U=1,A0,A1,L,pg=0,stage='play',path=[],segs=[],used=new Set(),ghost=[],dots=[],cells=[],open=[],need=new Set(),first=[],order=[],round=3,got=0,tries=0,guide=false,drag=false,cur=null,fallAt=0,openAt=0,pageAt=0,told=0,turn=0,prev=0,spawn=0,gather=0,runs=0,ac=null,until=0;
+let W,H,D,U=1,A0,A1,A2,L,pg=0,stage='play',path=[],segs=[],used=new Set(),ghost=[],dots=[],cells=[],open=[],need=new Set(),first=[],order=[],round=3,got=0,tries=0,guide=false,drag=false,cur=null,fallAt=0,openAt=0,pageAt=0,told=0,turn=0,prev=0,spawn=0,gather=0,runs=0,ac=null,until=0;
+let cakeAt=0,ready=false,mic=null,micSrc=null,gust=0,wind=0,glow=0;
+const wicks=[[-.22,0],[-.11,.03],[0,.042],[.11,.03],[.22,0]].map(([x,y])=>({x,y,on:false,out:0,fx:0,fy:0}));
 
 /* Petals, leaves and wings, painted once and reused */
 const P=10;
@@ -297,6 +309,54 @@ function flower(f,T,now,G){
   head(KIND[f.k],f.r*w*(.42+.58*b)*Math.min(1,g*3)*(1+f.nod*.16),b,f.s,now);ctx.restore();
 }
 
+/* The cake: two iced tiers, flowers, five candles, flames and smoke */
+const oval=(x,y,rx,ry,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,TAU);ctx.fill()};
+function tier(x,y,w,h,n){
+  const rx=w/2,ry=rx*.22,side=ctx.createLinearGradient(x-rx,0,x+rx,0);
+  side.addColorStop(0,'#d7a39a');side.addColorStop(.25,'#fff3e4');side.addColorStop(.62,'#fbe2cf');side.addColorStop(1,'#b87d7c');
+  ctx.fillStyle=side;ctx.beginPath();ctx.moveTo(x-rx,y);ctx.lineTo(x-rx,y+h);ctx.ellipse(x,y+h,rx,ry,0,Math.PI,0,true);ctx.lineTo(x+rx,y);ctx.closePath();ctx.fill();
+  const p=a=>[x+Math.cos(a)*rx,y+Math.sin(a)*ry];
+  ctx.fillStyle='#e9578f';ctx.beginPath();ctx.moveTo(x-rx,y);
+  for(let i=0;i<n;i++){const a=p(Math.PI*(1-i/n)),b=p(Math.PI*(1-(i+1)/n)),d=h*(.3+.34*((i*7+2)%5)/4);ctx.lineTo(a[0],a[1]+h*.08);ctx.bezierCurveTo(a[0],a[1]+d,b[0],b[1]+d,b[0],b[1]+h*.08)}
+  ctx.lineTo(x+rx,y);ctx.closePath();ctx.fill();
+  const lid=ctx.createRadialGradient(x,y,0,x,y,rx);lid.addColorStop(0,'#ffb9d0');lid.addColorStop(1,'#ee6c9c');oval(x,y,rx,ry,lid);
+  for(let i=0;i<=n*2;i++){const a=Math.PI*(1-i/(n*2));oval(x+Math.cos(a)*rx,y+h+Math.sin(a)*ry,w*.017,w*.017,'#fff8e3')}
+}
+function flame(x,y,s,lean,now,i){
+  const al=ctx.globalAlpha,f=calm?1:1+.08*Math.sin(now/70+i*2)+.05*Math.sin(now/43+i),z=s*5.5;
+  ctx.save();ctx.translate(x,y);ctx.rotate(lean+(calm?0:Math.sin(now/300+i)*.05));
+  ctx.globalAlpha=al*.55;ctx.drawImage(spark,-z/2,-s*.9-z/2,z,z);ctx.globalAlpha=al;
+  const g=ctx.createRadialGradient(0,-s*.5,0,0,-s*.8,s*1.25);g.addColorStop(0,'#fffde8');g.addColorStop(.35,'#ffe27a');g.addColorStop(.78,'#ff9a2e');g.addColorStop(1,'#ff6a1a');
+  ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(-s*.65,-s*.35,-s*.3,-s*1.1,0,-s*1.9*f);ctx.bezierCurveTo(s*.3,-s*1.1,s*.65,-s*.35,0,0);ctx.fill();ctx.restore();
+}
+function cake(now,al,dt){
+  const{x,w}=A2,t=(now-cakeAt)/1000,by=mix(H+w,A2.y,calm?1:out(clamp((t-.1)/1.3)));
+  if(stage==='cake')wicks.forEach((k,i)=>{if(!k.on&&!k.out&&(calm||t>1.7+i*2.1))k.on=true});
+  glow+=(wicks.filter(k=>k.on).length/wicks.length-glow)*Math.min(1,dt*4);wind+=(gust-wind)*Math.min(1,dt*9);
+  ctx.save();ctx.globalAlpha=al;ctx.fillStyle=`rgba(12,3,18,${.55*(1-glow)})`;ctx.fillRect(0,0,W,H);
+  const z=w*2.7;ctx.globalAlpha=al*glow*.5;ctx.drawImage(spark,x-z/2,by-w*.8-z/2,z,z);ctx.globalAlpha=al;
+  oval(x,by-w*.02,w*.63,w*.125,'#c99a4a');oval(x,by-w*.035,w*.62,w*.12,'#fff1cd');
+  const h1=w*.33,y1=by-w*.05-h1,h2=w*.25,y2=y1-h2;
+  tier(x,y1,w,h1,9);tier(x,y2,w*.66,h2,7);
+  [['gold',168,.07],['sky',12,.065],['rose',150,.085],['blush',30,.085],['jasmine',128,.05],['lilac',52,.06]].forEach(([k,d,r])=>{const a=d*Math.PI/180,R=w*r;ctx.drawImage(PIC[k],x+Math.cos(a)*w*.42-R,y1+Math.sin(a)*w*.085-R*1.1,R*2,R*2)});
+  ctx.fillStyle='#a80f55';ctx.textAlign='center';ctx.font=`400 ${Math.min(w*.115,w*.78/(NAME.length*.58))}px "Rozha One",Georgia,serif`;ctx.fillText(NAME,x,y1+w*.405);
+  if(glow<.98){ctx.globalCompositeOperation='source-atop';ctx.globalAlpha=al*.5*(1-glow);ctx.fillStyle='#14051a';ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=al}
+  wicks.forEach((k,i)=>{
+    const cx=x+k.x*w,cw=w*.03,ch=w*.15,s=w*.036,ty=y2+k.y*w-ch;
+    ctx.fillStyle=INK[i];ctx.fillRect(cx-cw/2,ty,cw,ch);
+    ctx.fillStyle='rgba(168,15,85,.45)';for(let j=0;j<4;j++){const a=ty+ch*(.06+j*.24);ctx.beginPath();ctx.moveTo(cx-cw/2,a+ch*.07);ctx.lineTo(cx+cw/2,a);ctx.lineTo(cx+cw/2,a+ch*.07);ctx.lineTo(cx-cw/2,a+ch*.14);ctx.fill()}
+    ctx.strokeStyle='#3a0f2e';ctx.lineWidth=Math.max(1.2,w*.006);ctx.beginPath();ctx.moveTo(cx,ty);ctx.lineTo(cx,ty-s*.5);ctx.stroke();
+    k.fx=cx;k.fy=ty-s;
+    if(k.on)flame(cx,ty-s*.3,s,wind*1.1,now,i);
+    else if(k.out&&!calm){
+      const u=(now-k.out)/1000;
+      for(let j=0;j<6;j++){const g=u-j*.16;if(g>0&&g<1.7){ctx.globalAlpha=al*.3*(1-g/1.7);oval(cx+Math.sin(g*5+i+j)*s*.6+g*s,ty-s*.5-g*s*6,s*(.25+g*.55),s*(.25+g*.55),'#d9cfe0')}}
+      ctx.globalAlpha=al;
+    }
+  });
+  ctx.restore();
+}
+
 /* One-line puzzles: geometry, solver for the hints, and glowing lines */
 const N=()=>L.pts.map(([x,y])=>[A0.x+x*A0.w,A0.y+y*A0.w]);
 const edge=(a,b)=>L.edges.findIndex(e=>e.includes(a)&&e.includes(b));
@@ -360,7 +420,8 @@ function frame(now){
     ctx.globalAlpha=(.3+.7*Math.abs(Math.sin(t*f.v*.9+f.s)))*(1-.7*clamp(T/3));
     ctx.drawImage(spark,mix(x,A1.x+f.a*S,gather)-z/2,mix(y,H*(wide?.5:.63)+f.b*S,gather)-z/2,z,z)});
   ctx.globalAlpha=1;
-  if(stage!=='q'&&stage!=='fin'&&L.type==='line')puzzle(now,clamp((now-pageAt)/700));
+  if(stage!=='q'&&stage!=='cake'&&stage!=='fin'&&L.type==='line')puzzle(now,clamp((now-pageAt)/700));
+  if(cakeAt&&(stage==='cake'||T<.8))cake(now,stage==='cake'?1:1-T/.8,dt);
   if(openAt){
     const w=A1.w,G={x:A1.x,w,y:mix(H+.5*w,A1.y,out(clamp(T/1.2)))},l=out(clamp((T-1)/1.6));
     back(G);
@@ -371,7 +432,7 @@ function frame(now){
       const t=now/1000+i*37,z=w*.11,flap=.15+.85*Math.abs(Math.sin(t*8));
       spin(G.x+Math.sin(t*.4+i)*w*.7,G.y-w*(.8+.4*Math.sin(t*.63+i*2)),Math.cos(t*.4+i)*.5+.2,()=>{
         for(const sd of[-1,1]){ctx.save();ctx.scale(sd*flap,1);ctx.rotate(.8);put(wing,z*.8,z);ctx.rotate(1);put(wing,z*.6,z*.7);ctx.restore()}
-        ctx.fillStyle='#24102a';ctx.beginPath();ctx.ellipse(0,0,z*.05,z*.28,0,0,TAU);ctx.fill()})}ctx.globalAlpha=1}
+        oval(0,0,z*.05,z*.28,'#24102a')})}ctx.globalAlpha=1}
   }
   ctx=stage==='pop'?over:main;petals(dt,now);ctx=main;
 }
@@ -391,6 +452,8 @@ function layout(){
   const ds=Math.max(44,Math.min(84,Math.min(mw-52,(mh-52)/L.ar,cap)*.16)),m=ln?ds+6:0;
   const w=Math.max(100,Math.min(mw-m,(mh-m)/L.ar,cap)),v=wide?Math.min(W*.36,H*.54):Math.max(120,Math.min(W*.66,(H-$('g2').offsetTop)/1.8));
   A0={x:cx,y:cy-w*L.ar/2,w};A1={x:cx,w:v,y:H-v*.54};
+  const kt=wide?0:$('g3').offsetTop,kh=wide?H-(short?16:60):H-kt-14,kw=Math.max(110,Math.min(wide?W*.42:W*.76,kh/.96,Math.max(420,H*.56)));
+  A2={x:cx,w:kw,y:(wide?H/2:kt+kh/2)+kw*.385};
   card.style.setProperty('--dot',ds+'px');
   const l=cx-w/2-m/2,t=A0.y-m/2;
   Object.assign(pad.style,{left:l+'px',top:t+'px',width:w+m+'px',height:w*L.ar+m+'px'});
@@ -504,11 +567,12 @@ const MODE={
 
 /* Moving between pages */
 function tint(c){$('tc').content=c;document.documentElement.style.background=c}
+function paint(sky){sky.forEach((c,k)=>card.style.setProperty('--s'+(k+1),c));tint(sky[0])}
 function load(i){
   pg=i;L=PAGES[i];stage='play';guide=false;tries=0;path=[];segs=[];used.clear();ghost=[];open=[];dots=[];cells=[];fallAt=0;jay.hidden=true;pageAt=performance.now();
   pad.textContent='';pad.className='pad '+L.type;pad.style.setProperty('--c',L.cols||1);
   $('ttl').textContent=L.title;$('rule').textContent=L.rule;note.textContent=L.note;again.hidden=!L.again;again.textContent=L.again||'';
-  L.sky.forEach((c,k)=>card.style.setProperty('--s'+(k+1),c));tint(L.sky[0]);
+  paint(L.sky);
   prog.setAttribute('aria-label',`Puzzle ${i+1} of ${PAGES.length}`);[...prog.children].forEach((b,k)=>b.classList.toggle('here',k===i));
   MODE[L.type].build();layout();
   card.classList.remove('turn');void card.offsetWidth;card.classList.add('turn');
@@ -519,6 +583,7 @@ async function win(){
   swap($('pf'),pic(KS[pg]));$('pt').textContent=L.win;$('pl').textContent=L.line;$('on').textContent=pg<PAGES.length-1?'Next puzzle':'One last question';
   pop.hidden=false;party();$('on').focus({preventScroll:true});
 }
+function question(){stage='q';card.classList.add('asking')}
 
 /* The No button that will not be caught */
 function dodge(e){
@@ -532,18 +597,63 @@ function dodge(e){
   nope.style.left=nx+'px';nope.style.top=ny+'px';yep.style.transform=`scale(${Math.min(1.45,1+runs*.07)})`;
 }
 
-/* Music-box birthday tune; a flower nods on every note */
-function tune(){
+/* Music-box birthday tune. tune(true) plays only the last line */
+function tune(end){
+  const song=end===true?SONG.slice(19):SONG,bars=end===true?CHORDS.slice(6):CHORDS;
   try{
     ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
     if(ac.currentTime<until)return;
     const B=.47,t0=ac.currentTime+.15,bus=ac.createGain();bus.gain.value=.55;bus.connect(ac.destination);
     const ring=(m,at,len,vol)=>[[1,1],[2,.3],[3,.1]].forEach(([k,v])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=440*Math.pow(2,(m-69)/12)*k;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(vol*v,at+.015);g.gain.exponentialRampToValueAtTime(.0001,at+len);o.connect(g);g.connect(bus);o.start(at);o.stop(at+len+.05)});
     let b=0;
-    SONG.forEach(([m,d],i)=>{ring(m,t0+b*B,d*B+.9,.34);setTimeout(()=>{BIG[i*3%BIG.length].nod=.8},(.15+b*B)*1000);b+=d});
-    CHORDS.forEach((c,i)=>c.forEach((m,k)=>ring(m,t0+(1+i*3+k)*B,k?.7:1.3,k?.09:.16)));
+    song.forEach(([m,d],i)=>{ring(m,t0+b*B,d*B+.9,.34);setTimeout(()=>{BIG[i*3%BIG.length].nod=.8},(.15+b*B)*1000);b+=d});
+    bars.forEach((c,i)=>c.forEach((m,k)=>ring(m,t0+(1+i*3+k)*B,k?.7:1.3,k?.09:.16)));
     until=t0+b*B;
   }catch(_){}
+}
+
+/* Cake scene: candles light during the tune, then she blows or taps */
+function bringCake(){
+  stage='cake';cakeAt=performance.now();KS.forEach(pic);paint(['#1a0b1f','#3b1633','#6b2b3f']);card.classList.add('caking');tune();
+  cv.setAttribute('aria-label',`A two-tier birthday cake with ${NAME}'s name and five candles`);
+  setTimeout(()=>{ready=true;cr.style.visibility='';cn.textContent='Now blow them out! The mic only listens for a puff. Nothing is recorded.';layout()},calm?3000:12200);
+}
+function snuff(k){
+  if(stage!=='cake'||!ready||!k||!k.on)return;
+  k.on=false;k.out=performance.now();if(wicks.every(x=>!x.on))wished();
+}
+function hush(){if(mic){mic.getTracks().forEach(t=>t.stop());mic=null;micSrc=null}}
+async function wished(){
+  ready=false;hush();cr.style.visibility='hidden';cn.textContent="Wish sent. Don't tell anyone, or it won't come true.";
+  await wait(calm?900:2300);finale();
+}
+async function listen(){
+  $('micb').hidden=true;cn.textContent='Allow the microphone, then blow.';
+  try{
+    mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    if(!ready){hush();return}
+    ac=ac||new(window.AudioContext||window.webkitAudioContext)();await ac.resume();
+    const an=ac.createAnalyser(),mute=ac.createGain();an.fftSize=1024;mute.gain.value=0;
+    micSrc=ac.createMediaStreamSource(mic);micSrc.connect(an);an.connect(mute);mute.connect(ac.destination);
+    const buf=new Uint8Array(an.fftSize);let base=.015,n=0,held=0,quiet=0,last=performance.now();
+    cn.textContent="I'm listening. Come close and blow!";
+    (function hear(){
+      if(!mic){gust=0;return}
+      requestAnimationFrame(hear);
+      an.getByteTimeDomainData(buf);let s=0;for(const v of buf)s+=(v-128)*(v-128);
+      const level=Math.sqrt(s/buf.length)/128,t=performance.now(),dt=Math.min(100,t-last);last=t;
+      if(n<20)base+=(Math.min(level,.04)-base)/++n;
+      const on=level>Math.max(BLOW,base*2.6);
+      gust=on?Math.min(1,.35+level*3):0;held=on?held+dt:Math.max(0,held-dt*2);quiet=on?0:quiet+dt;
+      if(held>260){held-=190;snuff(wicks.find(k=>k.on))}
+      if(quiet>9000){quiet=0;cn.textContent="I can't hear a puff yet. Come closer, or tap the flames."}
+    })();
+  }catch(_){hush();cn.textContent='No mic here, no problem. Tap each flame to blow it out.'}
+}
+function finale(){
+  stage='fin';openAt=performance.now()-(calm?12000:0);tune(true);party();card.classList.add('day');tint('#b9e0ef');
+  cv.setAttribute('aria-label',`Morning light. An envelope from ${FROM} has opened into a bouquet of roses, marigolds, cosmos, asters and jasmine.`);
+  setTimeout(()=>card.classList.add('read'),calm?0:2400);
 }
 
 /* Tapping a flower reveals the next secret */
@@ -567,27 +677,35 @@ help.onclick=async()=>{
   await MODE[L.type].show();
   stage='play';note.textContent=`Your turn. ${FROM}'s firefly is waiting on the next step.`;point();
 };
-$('on').onclick=()=>{if(stage!=='pop')return;pop.hidden=true;if(pg<PAGES.length-1)load(pg+1);else{stage='q';card.classList.add('asking')}};
+$('on').onclick=()=>{if(stage!=='pop')return;pop.hidden=true;if(pg<PAGES.length-1)load(pg+1);else question()};
 nope.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')dodge(e)});
 nope.addEventListener('pointerdown',dodge);
 nope.onclick=e=>{if(!e.detail)dodge(e)};
-yep.onclick=()=>{
-  if(stage!=='q')return;stage='fin';openAt=performance.now()-(calm?12000:0);tune();party();card.classList.add('day');tint('#b9e0ef');
-  cv.setAttribute('aria-label',`Morning light. An envelope from ${FROM} has opened into a bouquet of roses, marigolds, cosmos, asters and jasmine.`);
-  setTimeout(()=>card.classList.add('read'),calm?0:2400);
-};
+yep.onclick=()=>{if(stage==='q')bringCake()};
+$('micb').onclick=listen;
+$('puff').onclick=()=>{gust=.85;setTimeout(()=>{gust=0},240);snuff(wicks.find(k=>k.on))};
 $('next').onclick=()=>pick(BIG[turn++*3%BIG.length]);
 $('song').onclick=tune;
-cv.addEventListener('click',e=>{if(!card.classList.contains('read'))return;const p=at(e),f=FL.slice().reverse().find(q=>Math.hypot(q.hx-p[0],q.hy-p[1])<Math.max(26,q.r*A1.w*1.1));if(f)pick(f)});
+cv.addEventListener('click',e=>{
+  const p=at(e);
+  if(stage==='cake'){
+    const far=k=>Math.hypot(k.fx-p[0],k.fy-p[1]),k=wicks.filter(k=>k.on).sort((a,b)=>far(a)-far(b))[0];
+    if(k&&far(k)<Math.max(34,A2.w*.1))snuff(k);
+    return;
+  }
+  if(!card.classList.contains('read'))return;
+  const f=FL.slice().reverse().find(q=>Math.hypot(q.hx-p[0],q.hy-p[1])<Math.max(26,q.r*A1.w*1.1));if(f)pick(f);
+});
 
 /* Start */
 document.title=`For ${NAME}, from ${FROM}`;
-help.textContent=`Need ${FROM}'s help?`;$('jn').textContent=FROM;$('ask').textContent=QUESTION;$('qn').textContent=QN[0];say.textContent=WISH;
+help.textContent=`Need ${FROM}'s help?`;$('jn').textContent=FROM;$('ask').textContent=QUESTION;$('qn').textContent=QN[0];$('ch').textContent=`Make a wish, ${NAME}`;say.textContent=WISH;
 PAGES.forEach(()=>{const b=document.createElement('span');b.className='bud';prog.append(b)});
 const hb=$('hb'),hello=`Happy birthday, ${NAME}`;hb.setAttribute('aria-label',hello);let li=0;
 hello.split(' ').forEach((wd,i)=>{if(i)hb.append(' ');const s=document.createElement('span');s.className='w';s.setAttribute('aria-hidden','true');
   for(const ch of wd){const l=document.createElement('span');l.className='l';l.style.setProperty('--i',li++);l.textContent=ch;s.append(l)}hb.append(s)});
 load(0);
+if(location.hash==='#cake')question(); /* test shortcut: add #cake to the link */
 if(window.ResizeObserver)new ResizeObserver(layout).observe(card);
 window.addEventListener('resize',layout);
 if(document.fonts)document.fonts.ready.then(layout);
