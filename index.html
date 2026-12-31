@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" id="tc" content="#0b2a35">
-<title>For Shyama, from Jay</title>
+<title>A birthday surprise for you</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Rozha+One&display=swap">
@@ -29,8 +29,9 @@ body{margin:0;overscroll-behavior:none}
 .card h1{margin:0;color:inherit;font:400 clamp(28px,min(var(--x)*10,var(--y)*6.6),100px)/1.04 "Rozha One",Georgia,serif;text-wrap:balance}
 .card #ttl{font-size:clamp(24px,min(var(--x)*8.3,var(--y)*5.6),80px)}
 .card p{margin:0;color:inherit;font-size:clamp(15px,min(var(--x)*4.4,var(--y)*2.5),28px);line-height:1.4;max-width:46ch;text-wrap:balance}
+.card h1,.card h2,.card p{overflow-wrap:anywhere}
 .card .note{font-weight:700;min-height:2.8em}
-#puz .note,#q .note,#cakep .note{color:#ffd66e}
+#puz .note,#q .note,#cakep .note,#who .note{color:#ffd66e}
 #rev h1{color:#a80f55}
 .card #say{min-height:4.2em}
 .card.slim #say{min-height:5.6em}
@@ -38,7 +39,7 @@ body{margin:0;overscroll-behavior:none}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 
 .card button{-webkit-appearance:none;appearance:none;margin:0}
-.card button.btn{pointer-events:auto;min-height:clamp(44px,var(--y)*6,76px);padding:4px 1.2em 0;border:1.5px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:700 clamp(15px,min(var(--x)*4.2,var(--y)*2.4),26px)/1 Kalam,cursive;white-space:nowrap;cursor:pointer}
+.card button.btn{pointer-events:auto;min-height:clamp(44px,var(--y)*6,76px);padding:4px 1.2em 0;border:1.5px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:700 clamp(15px,min(var(--x)*4.2,var(--y)*2.4),26px)/1 Kalam,cursive;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .card button.go{background:#ffd66e;border-color:#ffd66e;color:#3a0f2e}
 .card.day .panel button.go,.card .box button.go{background:#b3135a;border-color:#b3135a;color:#fff}
 .card button.btn:active{transform:scale(.96)}
@@ -80,10 +81,10 @@ body{margin:0;overscroll-behavior:none}
 .card .pad .candle.lit{background:#ffcf6b2e}
 .candle.lit::after{opacity:1;transform:none;animation:flick 1s ease-in-out infinite alternate}
 
-#jay{position:absolute;width:0;height:0;pointer-events:none;transition:left .4s ease-in-out,top .4s ease-in-out}
-#jay::before{content:"";position:absolute;left:calc(var(--dot,48px)/-2 - 4px);top:calc(var(--dot,48px)/-2 - 4px);width:calc(var(--dot,48px) + 8px);height:calc(var(--dot,48px) + 8px);box-sizing:border-box;border:3px solid #ff9cc0;border-radius:50%;background:radial-gradient(#fffbe0,#ffd66e88 35%,#ffd66e00 70%);animation:breathe 1s ease-in-out infinite}
-#jay b{position:absolute;left:18px;bottom:22px;padding:3px 10px 0;border-radius:12px 12px 12px 2px;background:#ff9cc0;color:#3a0f2e;font:700 clamp(15px,var(--y)*2.2,24px)/1.5 Kalam,cursive;white-space:nowrap}
-#jay.flip b{left:auto;right:18px;border-radius:12px 12px 2px 12px}
+#firefly{position:absolute;width:0;height:0;pointer-events:none;transition:left .4s ease-in-out,top .4s ease-in-out}
+#firefly::before{content:"";position:absolute;left:calc(var(--dot,48px)/-2 - 4px);top:calc(var(--dot,48px)/-2 - 4px);width:calc(var(--dot,48px) + 8px);height:calc(var(--dot,48px) + 8px);box-sizing:border-box;border:3px solid #ff9cc0;border-radius:50%;background:radial-gradient(#fffbe0,#ffd66e88 35%,#ffd66e00 70%);animation:breathe 1s ease-in-out infinite}
+#firefly b{position:absolute;left:18px;bottom:22px;padding:3px 10px 0;border-radius:12px 12px 12px 2px;background:#ff9cc0;color:#3a0f2e;font:700 clamp(15px,var(--y)*2.2,24px)/1.5 Kalam,cursive;white-space:nowrap;max-width:calc(var(--x)*42);overflow:hidden;text-overflow:ellipsis}
+#firefly.flip b{left:auto;right:18px;border-radius:12px 12px 2px 12px}
 
 #pop{display:grid;place-items:center;background:#06181fb8;animation:fade .3s both}
 .box{box-sizing:border-box;width:min(var(--x)*86,max(370px,var(--y)*42));padding:0 clamp(20px,var(--y)*3,44px) clamp(20px,var(--y)*3.2,46px);border-radius:28px 28px 28px 6px;background:#fff8e3;color:#3a0f2e;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,var(--y)*1.4,18px);text-align:center;animation:popin .7s cubic-bezier(.2,1.6,.4,1) both}
@@ -120,6 +121,37 @@ body{margin:0;overscroll-behavior:none}
 .short #pf{width:76px;height:76px;margin-top:-30px}
 .short .box{padding:0 20px 16px;gap:6px}
 
+/* First page: both names are written on the envelope. A personal link skips it. --w is the envelope's width */
+#who{--w:max(220px,min(var(--x)*80,var(--y)*43,440px));position:absolute;top:0;left:0;width:100%;height:100%;box-sizing:border-box;display:flex;overflow-y:auto;overscroll-behavior:contain;padding:calc(16px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px))}
+@supports(height:1svh){#who{--y:1svh}}
+#who::before,#who::after{content:"";position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;animation:twinkle 2.6s ease-in-out infinite alternate}
+#who::before{background:radial-gradient(circle at 12% 4%,#fffadc 1px,#ffdc7899 3px,#ffc85000 12px),radial-gradient(circle at 92% 31%,#fffadc 1px,#ffdc7899 3px,#ffc85000 10px),radial-gradient(circle at 2.5% 60%,#fffadc 1px,#ffdc7899 2px,#ffc85000 9px),radial-gradient(circle at 81% 96%,#fffadc 1px,#ffdc7899 3px,#ffc85000 12px)}
+#who::after{animation-delay:-2.6s;background:radial-gradient(circle at 85% 8%,#fffadc 1px,#ffdc7899 3px,#ffc85000 11px),radial-gradient(circle at 2.5% 31%,#fffadc 1px,#ffdc7899 2px,#ffc85000 9px),radial-gradient(circle at 96.5% 68%,#fffadc 1px,#ffdc7899 3px,#ffc85000 12px),radial-gradient(circle at 16% 93%,#fffadc 1px,#ffdc7899 3px,#ffc85000 10px)}
+.whoin{position:relative;z-index:1;width:100%;margin:auto;display:grid;justify-items:center;gap:clamp(10px,var(--y)*2.2,26px);text-align:center}
+.whotop,.whoend{display:grid;gap:clamp(6px,var(--y)*1.2,14px);justify-items:center}
+#sn{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.env{position:relative;width:var(--w);height:calc(var(--w)*1.06);text-align:center}
+.env svg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.env label{position:absolute;box-sizing:border-box;color:#3a0f2e;font:700 calc(var(--w)*.075)/1.3 Kalam,cursive;cursor:text}
+.paper{top:9%;left:12%;right:12%;bottom:14%;padding:calc(var(--w)*.035) calc(var(--w)*.02) 0;border-radius:5px 5px 0 0;background:#fffdf6}
+.by{left:3%;right:3%;bottom:1.5%;display:flex;align-items:baseline;justify-content:center;gap:.35em}
+.env input{-webkit-appearance:none;appearance:none;box-sizing:border-box;min-width:0;width:100%;min-height:44px;margin:0;padding:4px 1px 0;border:0;border-bottom:2px dotted #a80f5599;border-radius:0;background:transparent;text-align:center;-webkit-user-select:text;user-select:text}
+.env input::placeholder{color:#8a5a72;opacity:1}
+.env input:focus{outline:0;border-bottom:2px solid #d1186a;background:#ffd66e59}
+#toin{color:#a80f55;font:400 clamp(16px,calc(var(--w)*1.1/var(--n,10)),calc(var(--w)*.11))/1.2 "Rozha One",Georgia,serif}
+#fromin{width:calc(var(--n,10)*.52em + 8px);text-align:left;color:#3a0f2e;font:700 clamp(16px,calc(var(--w)/var(--n,10)),calc(var(--w)*.075))/1.2 Kalam,cursive}
+@media (min-aspect-ratio:115/100) and (min-width:560px){
+#who{--w:max(200px,min(var(--x)*36,var(--y)*68,560px));padding-left:calc(clamp(20px,var(--x)*5.5,90px) + env(safe-area-inset-left,0px));padding-right:calc(clamp(20px,var(--x)*5.5,90px) + env(safe-area-inset-right,0px))}
+.whoin{max-width:calc(var(--w) + var(--x)*48);grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(20px,var(--x)*5,90px);justify-items:start;text-align:left}
+.whoin .env{grid-column:2;grid-row:1/3}
+.whotop{align-self:end;justify-items:start}
+.whoend{align-self:start;justify-items:start}
+.whoend .row{justify-content:flex-start}
+#who h1{font-size:clamp(27px,min(var(--x)*5,var(--y)*11),104px)}
+#who p{font-size:clamp(15px,min(var(--x)*1.9,var(--y)*4.3),28px)}
+}
+
+@keyframes twinkle{to{opacity:.25}}
 @keyframes turn{from{opacity:0;transform:perspective(900px) translateX(60px) rotateY(-28deg)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(.6em) rotate(8deg)}to{opacity:1;transform:none}}
 @keyframes ink{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
@@ -138,18 +170,37 @@ body{margin:0;overscroll-behavior:none}
   <canvas id="cv" role="img" aria-label="A night garden with fireflies"></canvas>
   <div class="pad" id="pad"></div>
 
-  <section class="panel" id="puz">
+  <form id="who" novalidate autocomplete="off" hidden>
+    <div class="whoin">
+      <div class="whotop">
+        <h1>Write both names</h1>
+        <p>They show up all through the card, from the first puzzle to the cake.</p>
+      </div>
+      <div class="env">
+        <svg viewBox="0 0 100 106" aria-hidden="true"><path fill="#b3135a" d="M0 44 50 2l50 42z"/><path fill="#d9437f" d="M10 44 50 10.5 90 44z"/><path fill="#7c0b40" d="M0 44h100v62H0z"/></svg>
+        <label class="paper">For<input id="toin" name="to" type="text" maxlength="20" placeholder="their name" aria-label="Name of the birthday person" autocapitalize="words" spellcheck="false" enterkeyhint="next"></label>
+        <svg viewBox="0 0 100 106" aria-hidden="true"><path fill="#fff8e3" d="M0 44 50 75 0 106z"/><path fill="#f8e9c4" d="M100 44 50 75l50 31z"/><path fill="#fff1cd" d="M0 106 50 75l50 31z"/><path fill="none" stroke="#dcb970" stroke-width=".5" d="M0 44 50 75l50-31M0 106 50 75l50 31"/><path fill="#b3135a" d="M50 81.3c-11.2-7-5.25-14.35 0-8.75 5.25-5.6 11.2 1.75 0 8.75z"/><path fill="none" stroke="#ff9cc0" stroke-width=".6" d="M50 79.32c-7.68-4.8-3.6-9.84 0-6 3.6-3.84 7.68 1.2 0 6z"/></svg>
+        <label class="by">from<input id="fromin" name="from" type="text" maxlength="20" placeholder="your name" aria-label="Your name" autocapitalize="words" spellcheck="false" enterkeyhint="go"></label>
+      </div>
+      <div class="whoend">
+        <p class="note" id="sn" aria-live="polite"></p>
+        <div class="row"><button type="submit" class="btn" id="open">Open the card</button><button type="button" class="btn go" id="send"></button></div>
+      </div>
+    </div>
+  </form>
+
+  <section class="panel" id="puz" hidden>
     <div id="prog" role="img" aria-label="Puzzle 1 of 6"></div>
     <h1 id="ttl">Start with a heart</h1>
     <p id="rule"></p>
     <div class="gap" id="g1"></div>
     <p class="note" id="note" aria-live="polite"></p>
-    <div class="row"><button type="button" class="btn" id="again">Start over</button><button type="button" class="btn go" id="help">Need Jay's help?</button></div>
+    <div class="row"><button type="button" class="btn" id="again">Start over</button><button type="button" class="btn go" id="help"></button></div>
   </section>
 
   <section class="panel" id="q">
     <h1 id="ask"></h1>
-    <p class="note" id="qn" aria-live="polite">Be honest. Jay can take it.</p>
+    <p class="note" id="qn" aria-live="polite"></p>
     <div class="row"><button type="button" class="btn go" id="yep">Yes</button><button type="button" class="btn" id="nope">No</button></div>
   </section>
 
@@ -167,7 +218,7 @@ body{margin:0;overscroll-behavior:none}
     <div class="gap" id="g2"></div>
   </section>
 
-  <div id="jay" aria-hidden="true" hidden><b id="jn">Jay</b></div>
+  <div id="firefly" aria-hidden="true" hidden><b id="flyname"></b></div>
   <div id="pop" role="dialog" aria-modal="true" aria-labelledby="pt" hidden>
     <div class="box"><div id="pf"></div><h2 id="pt"></h2><p id="pl"></p><button type="button" class="btn go" id="on">Next puzzle</button></div>
   </div>
@@ -176,9 +227,19 @@ body{margin:0;overscroll-behavior:none}
 
 <script>
 (()=>{
+/* ---------- NAMES ---------- */
+/* Leave both empty and the page asks for them. Fill in both and the card opens straight away. */
+const TO_NAME='';
+const FROM_NAME='';
+const LONGEST=20; /* letters that still fit on the cake and the envelope */
+
+const $=id=>document.getElementById(id);
+const clean=s=>[...(s||'').normalize('NFC').replace(/\s+/g,' ').trim()].slice(0,LONGEST).join('').trim();
+
+/* The whole card. It starts once both names are known */
+function startCard(NAME,FROM){
 /* ---------- EDIT THESE ---------- */
-const NAME='Shyama';
-const FROM='Jay';
+/* ${NAME} is the birthday person, ${FROM} is the sender */
 const QUESTION=`So, ${NAME}, did you like it?`;
 const WISH=`${NAME}, today the whole world gets to celebrate its best idea: you. I hope this year gives you back every smile you've handed out.`;
 const BLOW=.055; /* how hard she has to blow: lower is easier, higher is harder */
@@ -212,7 +273,7 @@ const PAGES=[
 const SONG=[[72,.75],[72,.25],[74,1],[72,1],[77,1],[76,2],[72,.75],[72,.25],[74,1],[72,1],[79,1],[77,2],[72,.75],[72,.25],[84,1],[81,1],[77,1],[76,1],[74,1],[82,.75],[82,.25],[81,1],[77,1],[79,1],[77,3]];
 const CHORDS=[[53,60,65],[48,58,64],[48,58,64],[53,60,65],[53,60,65],[46,58,65],[53,60,64],[53,60,65]];
 
-const $=id=>document.getElementById(id),card=$('card'),cv=$('cv'),fx=$('fx'),main=cv.getContext('2d'),over=fx.getContext('2d'),pad=$('pad'),note=$('note'),say=$('say'),help=$('help'),again=$('again'),jay=$('jay'),pop=$('pop'),prog=$('prog'),nope=$('nope'),yep=$('yep'),cn=$('cn'),cr=$('cr');
+const card=$('card'),cv=$('cv'),fx=$('fx'),main=cv.getContext('2d'),over=fx.getContext('2d'),pad=$('pad'),note=$('note'),say=$('say'),help=$('help'),again=$('again'),firefly=$('firefly'),pop=$('pop'),prog=$('prog'),nope=$('nope'),yep=$('yep'),cn=$('cn'),cr=$('cr');
 let ctx=main;
 const TAU=Math.PI*2,clamp=v=>Math.max(0,Math.min(1,v)),mix=(a,b,t)=>a+(b-a)*t,out=t=>1-Math.pow(1-t,3),io=t=>t<.5?4*t*t*t:1-Math.pow(2-2*t,3)/2,wait=ms=>new Promise(r=>setTimeout(r,ms)),swap=(el,kid)=>{el.textContent='';el.append(kid)};
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -291,7 +352,7 @@ function front(G){
   poly([n[3],n[5],n[0]],'#fff8e3');poly([n[2],n[5],n[1]],'#f8e9c4');poly([n[0],n[5],n[1]],'#fff1cd');
   ctx.strokeStyle='#dcb970';ctx.lineWidth=1.2;ctx.beginPath();[[3,5],[5,2],[0,5],[5,1]].forEach(([a,b])=>{ctx.moveTo(...n[a]);ctx.lineTo(...n[b])});ctx.stroke();
   heart(x,n[5][1],w*.07);ctx.fillStyle='#b3135a';ctx.fill();heart(x,n[5][1],w*.048);ctx.strokeStyle='#ff9cc0';ctx.lineWidth=w*.006;ctx.stroke();
-  ctx.fillStyle='#3a0f2e';ctx.textAlign='center';ctx.font=`700 ${w*.075}px Kalam,cursive`;ctx.fillText('from '+FROM,x,y+w*.49);
+  ctx.fillStyle='#3a0f2e';ctx.textAlign='center';ctx.font=`700 ${Math.min(w*.075,w*.62/((FROM.length+5)*.5))}px Kalam,cursive`;ctx.fillText('from '+FROM,x,y+w*.49);
 }
 
 /* A whole flower: stem grows, leaves open, head blooms and sways */
@@ -459,19 +520,19 @@ function layout(){
   Object.assign(pad.style,{left:l+'px',top:t+'px',width:w+m+'px',height:w*L.ar+m+'px'});
   if(ln)N().forEach(([x,y],i)=>{dots[i].style.left=x-l+'px';dots[i].style.top=y-t+'px'});
   if(runs){nope.style.left=Math.max(10,Math.min(parseFloat(nope.style.left),W-nope.offsetWidth-10))+'px';nope.style.top=Math.max(10,Math.min(parseFloat(nope.style.top),H-nope.offsetHeight-10))+'px'}
-  if(guide&&stage==='play'&&!jay.hidden)point();
+  if(guide&&stage==='play'&&!firefly.hidden)point();
 }
 function btn(cls,label,fn){const b=document.createElement('button');b.type='button';b.className=cls;b.setAttribute('aria-label',label);b.onclick=fn;pad.append(b);return b}
 
-/* Jay's firefly */
+/* The helper firefly */
 function to(el){
   const r=el.getBoundingClientRect(),c=card.getBoundingClientRect(),x=r.left-c.left+r.width/2;
-  jay.hidden=false;jay.classList.toggle('flip',x>W*.78);jay.style.left=x+'px';jay.style.top=r.top-c.top+r.height/2+'px';
+  firefly.hidden=false;firefly.classList.toggle('flip',x>W*.78||x+24+$('flyname').offsetWidth>W);firefly.style.left=x+'px';firefly.style.top=r.top-c.top+r.height/2+'px';
 }
 function point(){
-  if(!guide||stage!=='play'){jay.hidden=true;return}
+  if(!guide||stage!=='play'){firefly.hidden=true;return}
   const el=MODE[L.type].next();
-  if(el)to(el);else{jay.hidden=true;note.textContent="That way gets stuck. Tap Start over and follow the firefly."}
+  if(el)to(el);else{firefly.hidden=true;note.textContent="That way gets stuck. Tap Start over and follow the firefly."}
 }
 
 /* Rules: one-line drawing */
@@ -494,7 +555,7 @@ function visit(n,tap){
   point();
 }
 function fail(){
-  stage='fall';drag=false;fallAt=performance.now();tries++;jay.hidden=true;
+  stage='fall';drag=false;fallAt=performance.now();tries++;firefly.hidden=true;
   note.textContent=tries%4?TEASE[(tries-1)%TEASE.length]:`${tries} brave tries. ${FROM} is one tap away.`;
   if(tries%4===0){help.classList.remove('wig');void help.offsetWidth;help.classList.add('wig')}
   setTimeout(()=>{clear();stage='play';point()},1150);
@@ -522,10 +583,10 @@ async function play(ms,led){
 async function press(b){
   if(stage!=='play')return;
   b.classList.add('lit');setTimeout(()=>b.classList.remove('lit'),260);
-  if(cells.indexOf(b)!==order[got]){note.textContent='Not that one. Watch again.';stage='show';jay.hidden=true;await wait(900);play(620);return}
+  if(cells.indexOf(b)!==order[got]){note.textContent='Not that one. Watch again.';stage='show';firefly.hidden=true;await wait(900);play(620);return}
   if(++got<round){point();return}
   if(round===order.length){win();return}
-  round++;guide=false;stage='show';jay.hidden=true;note.textContent='Yes! One more this time.';await wait(1000);play(560);
+  round++;guide=false;stage='show';firefly.hidden=true;note.textContent='Yes! One more this time.';await wait(1000);play(560);
 }
 
 /* Rules: candles */
@@ -569,7 +630,7 @@ const MODE={
 function tint(c){$('tc').content=c;document.documentElement.style.background=c}
 function paint(sky){sky.forEach((c,k)=>card.style.setProperty('--s'+(k+1),c));tint(sky[0])}
 function load(i){
-  pg=i;L=PAGES[i];stage='play';guide=false;tries=0;path=[];segs=[];used.clear();ghost=[];open=[];dots=[];cells=[];fallAt=0;jay.hidden=true;pageAt=performance.now();
+  pg=i;L=PAGES[i];stage='play';guide=false;tries=0;path=[];segs=[];used.clear();ghost=[];open=[];dots=[];cells=[];fallAt=0;firefly.hidden=true;pageAt=performance.now();
   pad.textContent='';pad.className='pad '+L.type;pad.style.setProperty('--c',L.cols||1);
   $('ttl').textContent=L.title;$('rule').textContent=L.rule;note.textContent=L.note;again.hidden=!L.again;again.textContent=L.again||'';
   paint(L.sky);
@@ -578,7 +639,7 @@ function load(i){
   card.classList.remove('turn');void card.offsetWidth;card.classList.add('turn');
 }
 async function win(){
-  stage='won';drag=false;guide=false;jay.hidden=true;await wait(600);stage='pop';
+  stage='won';drag=false;guide=false;firefly.hidden=true;await wait(600);stage='pop';
   const b=prog.children[pg];swap(b,pic(KS[pg]));b.classList.add('full');
   swap($('pf'),pic(KS[pg]));$('pt').textContent=L.win;$('pl').textContent=L.line;$('on').textContent=pg<PAGES.length-1?'Next puzzle':'One last question';
   pop.hidden=false;party();$('on').focus({preventScroll:true});
@@ -698,18 +759,69 @@ cv.addEventListener('click',e=>{
 });
 
 /* Start */
+$('puz').hidden=false;
 document.title=`For ${NAME}, from ${FROM}`;
-help.textContent=`Need ${FROM}'s help?`;$('jn').textContent=FROM;$('ask').textContent=QUESTION;$('qn').textContent=QN[0];$('ch').textContent=`Make a wish, ${NAME}`;say.textContent=WISH;
+help.textContent=`Need ${FROM}'s help?`;$('flyname').textContent=FROM;$('ask').textContent=QUESTION;$('qn').textContent=QN[0];$('ch').textContent=`Make a wish, ${NAME}`;say.textContent=WISH;
 PAGES.forEach(()=>{const b=document.createElement('span');b.className='bud';prog.append(b)});
 const hb=$('hb'),hello=`Happy birthday, ${NAME}`;hb.setAttribute('aria-label',hello);let li=0;
-hello.split(' ').forEach((wd,i)=>{if(i)hb.append(' ');const s=document.createElement('span');s.className='w';s.setAttribute('aria-hidden','true');
-  for(const ch of wd){const l=document.createElement('span');l.className='l';l.style.setProperty('--i',li++);l.textContent=ch;s.append(l)}hb.append(s)});
+hello.split(' ').forEach((wd,i)=>{if(i)hb.append(' ');const s=document.createElement('span');s.className='w';s.setAttribute('aria-hidden','true');if(wd.length>12)s.style.whiteSpace='normal';
+  /* Latin names appear letter by letter. Hindi, Gujarati and others stay whole, because splitting breaks their joined letters */
+  for(const ch of /^[\x20-\u024f]+$/.test(wd)?wd:[wd]){const l=document.createElement('span');l.className='l';l.style.setProperty('--i',li++);l.textContent=ch;s.append(l)}hb.append(s)});
 load(0);
 if(location.hash==='#cake')question(); /* test shortcut: add #cake to the link */
 if(window.ResizeObserver)new ResizeObserver(layout).observe(card);
 window.addEventListener('resize',layout);
 if(document.fonts)document.fonts.ready.then(layout);
 requestAnimationFrame(frame);
+}
+
+/* The first page: write both names, then open the card or send it */
+function askNames(to,from){
+  const page='<!doctype html>\n'+document.documentElement.outerHTML; /* a clean copy, taken before anything changes */
+  const who=$('who'),a=$('toin'),b=$('fromin'),sn=$('sn'),send=$('send'),kept=history.state||{};
+  /* A link only works for someone else once this page is online. Until then the button saves a file instead */
+  const framed=top!==self,online=!framed&&location.protocol==='https:',sheet=online&&!!navigator.share&&matchMedia('(pointer:coarse)').matches;
+  const hint=framed?'This is only a preview. Open index.html in your browser to send the card.':online?'The link skips this page and opens on the first puzzle.':'This page is only on your device. Save a copy with both names inside, or read README.md to send a link.';
+  const fit=()=>[a,b].forEach(i=>i.style.setProperty('--n',Math.max(10,i.value.length)));
+  const link=n=>{const u=new URL(location.href);u.search=new URLSearchParams(n);u.hash='';return u.href};
+  const names=()=>{
+    const n={to:clean(a.value),from:clean(b.value)},gap=!n.to?a:!n.from?b:null;
+    if(!gap)return n;
+    sn.textContent=gap===a?'Write the birthday name on the letter first.':'Now write your own name on the envelope.';
+    const l=gap.parentNode;l.classList.remove('wig');void l.offsetWidth;l.classList.add('wig');gap.focus();
+    return null;
+  };
+  const save=n=>{
+    const js=s=>JSON.stringify(s).replace(/</g,'\\u003c'),file=`For-${n.to.replace(/[^\p{L}\p{M}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'you'}.html`;
+    const html=page.replace(/const TO_NAME\s*=[^;\n]*;/,()=>`const TO_NAME=${js(n.to)};`).replace(/const FROM_NAME\s*=[^;\n]*;/,()=>`const FROM_NAME=${js(n.from)};`);
+    const d=document.createElement('a');d.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));d.download=file;document.body.append(d);d.click();d.remove();setTimeout(()=>URL.revokeObjectURL(d.href),60000);
+    sn.textContent=`Saved as ${file}. Send that file, not this one.`;
+  };
+  a.value=to||kept.to||'';b.value=from||kept.from||'';fit();
+  sn.textContent=hint;send.hidden=framed;send.textContent=!online?'Save card file':sheet?'Send link':'Copy link';
+  who.oninput=()=>{fit();sn.textContent=hint};
+  $('open').onclick=e=>{ /* pressing Enter in a name also lands here */
+    e.preventDefault();const n=names();if(!n)return;
+    history.replaceState(n,'');
+    try{history.pushState(n,'',link(n)+location.hash)}catch(_){history.pushState(n,'')}
+    document.activeElement.blur();scrollTo(0,0);who.hidden=true;startCard(n.to,n.from);
+  };
+  send.onclick=async()=>{
+    const n=names();if(!n)return;
+    if(!online){save(n);return}
+    const url=link(n);
+    if(sheet){try{await navigator.share({url});sn.textContent='Link shared.';return}catch(e){if(e.name==='AbortError')return}}
+    try{await navigator.clipboard.writeText(url);sn.textContent='Link copied. Paste it into your chat.'}
+    catch(_){sn.textContent='Press and hold to copy this link: '+url}
+  };
+  addEventListener('popstate',()=>location.reload()); /* Back from the card returns here, names still filled in */
+  who.hidden=false;
+  if(matchMedia('(pointer:fine)').matches&&!(a.value&&b.value))(a.value?b:a).focus();
+}
+
+/* Names come from the link (?to=...&from=...), then from the two lines at the top, then from the first page */
+const asked=new URLSearchParams(location.search),to=clean(asked.get('to')||TO_NAME),from=clean(asked.get('from')||FROM_NAME);
+if(to&&from)startCard(to,from);else askNames(to,from);
 })();
 </script>
 </body>
